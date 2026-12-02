@@ -1,0 +1,5 @@
+method,outcome,estimate,ci_lo,ci_hi,se_type,key assumption,violated here?
+Naive difference in means,review_score,-0.5389435106743633,-0.5943377630009032,-0.4835492583478234,cluster: seller,No confounding at all (late is as good as random),"Yes: DAG shows open backdoors (lead time, time, geography, basket, seller quality)"
+Naive difference in means,low_review,0.1023751855070631,0.0870012247265914,0.11774914628753479,cluster: seller,No confounding at all (late is as good as random),"Yes: DAG shows open backdoors (lead time, time, geography, basket, seller quality)"
+Naive difference in means,one_star,0.07489989208297265,0.06234384717533917,0.08745593699060614,cluster: seller,No confounding at all (late is as good as random),"Yes: DAG shows open backdoors (lead time, time, geography, basket, seller quality)"
+Naive difference in means,not_positive,0.1691453251247826,0.15105614897144118,0.187234501278124,cluster: seller,No confounding at all (late is as good as random),"Yes: DAG shows open backdoors (lead time, time, geography, basket, seller quality)"
