@@ -18,7 +18,8 @@ Causal question: does a late delivery cause worse customer reviews?
   review_before_delivery, n_reviews).
 - `final/prep.py` -- `load_analysis_data(drop_pre_delivery_reviews=True)`; `python final/prep.py` writes the
   cleaned CSVs and README to `final/data/`.
-- Data loads via kagglehub (cached outside the repo). Never commit data files.
+- Raw data loads via kagglehub (cached outside the repo). Never commit the raw Kaggle files.
+  The three cleaned CSVs in `final/data/` (built by `prep.py`) ARE committed; rerun `prep.py` and recommit if they change.
 
 ## Environment (Windows)
 - PowerShell. Repo path has spaces -> always quote paths.
