@@ -1,12 +1,9 @@
 adjustment_set,variable
-dowhy_minimal,category
-dowhy_minimal,customer_state
-dowhy_minimal,est_lead_days
-dowhy_minimal,freight
-dowhy_minimal,month
-dowhy_minimal,n_items
-dowhy_minimal,n_sellers
-dowhy_minimal,year
+chosen_dag_minimal,est_lead_days
+chosen_dag_minimal,freight
+chosen_dag_minimal,month
+chosen_dag_minimal,n_items
+chosen_dag_minimal,n_sellers
 team_list,est_lead_days
 team_list,price
 team_list,freight
