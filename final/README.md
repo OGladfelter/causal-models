@@ -2,6 +2,44 @@
 
 Treatment `late` (delivered after the promised date). Outcomes `review_score` (1–5) and `low_review` (≤ 2 stars).
 
+## Project
+Causal question: does a late delivery cause worse customer reviews?
+- Data: Olist Brazilian e-commerce (Kaggle `olistbr/brazilian-ecommerce`), 94,010 delivered orders with a review; 89,025 after dropping pre-delivery reviews
+- Treatment: `late` (delivered after the estimated date). Secondary: `days_late` (continuous).
+- Outcome: `review_score` (1-5, treated as continuous).
+- Confounders: est_lead_days, price, freight, n_items, weight, n_sellers, distance_km, same_state,
+  category, customer_state, seller_state, month, year.
+- Deliverables (due Dec 8): 12-minute talk + PPT + HTML export of the notebook.
+- Grading goal: validate the causal estimates, question each method's assumptions given this data,
+  and conclude which methods are our "go-to" methods.
+
+## Data decisions
+- Drop reviews created before delivery (lateness cannot cause a review written before the order arrived).
+- `low_review` = 1 if `review_score` <= 2.
+- Identify customers with `customer_unique_id`, not `customer_id` (`customer_id` is per order).
+- `final/data/olist_clean.csv` is the main dataset for all effect estimates.
+- `final/data/olist_dev_sample.csv` is for fast prototyping only.
+- `final/data/olist_balanced.csv` is for visuals and prototyping only, never effect estimates without reweighting.
+- All three files are built by `python final/prep.py` (seed 42); see `final/data/README.md`.
+
+## Open analysis tasks (roadmap)
+Team assignments:
+- **Minhae -- DAG + naive baseline.** Draw the causal DAG; naive late vs. on-time difference as the baseline.
+- **Oliver -- PSM.** Propensity score matching (balance check, CI).
+- **Sabayna -- DML / meta-learners.** DML; meta-learners (S/T/X) for CATE, compared with DML CATE by distance.
+- **Cam -- data cleaning + EDA + standardized datasets.** Run cam_eda.ipynb and fill in its section 9 notes;
+  maintain `final/prep.py` and `final/data/`. The timing decision is made (see Data decisions); rerun
+  estimates with `drop_pre_delivery_reviews=False` as a robustness check.
+
+Shared (not yet assigned):
+- Clustered standard errors by seller and by `customer_unique_id` (OLS) -- compare CI width to HC1.
+- Bootstrap CI for IPW; check weight extremes / trimming.
+- Sensitivity to unobserved confounding: DoWhy `add_unobserved_common_cause` refuter and/or E-values.
+- Semi-synthetic validation: keep real X and T, simulate review_score with a KNOWN planted effect
+  (incl. a seller-level confounder), check which methods recover it.
+- Method-by-assumption table: method | key assumptions | violated here? | estimate + CI |
+  semi-synthetic accuracy -> go-to-method conclusion.
+
 ## Python 
 
 | file | what it does |
