@@ -2,20 +2,19 @@
 
 Treatment `late` (delivered after the promised date). Outcomes `review_score` (1–5) and `low_review` (≤ 2 stars).
 
-## Code (run in this order)
+## Python 
 
 | file | what it does |
 |---|---|
 | `prep.py` | Merges the raw Kaggle tables into one row per delivered order with a review. Writes `data/olist_clean.csv`. |
 | `dag_baseline.ipynb` | Compares candidate DAGs, picks one (G_pruned), saves the adjustment set, runs the naive late vs. on-time comparison. |
 | `propensity-score-matching.ipynb` | Propensity score matching (3 on-time matches per late order). Estimates the effect on late orders (ATT). |
-| `eda.ipynb` | Exploration only (EDA). Not needed to reproduce results. |
+| `eda.ipynb` | EDA; optional to run for analysis pipeline |
 | `olist_first_pass.ipynb` | Exploration only (first pass at OLS, IPW, DML). Not needed to reproduce results. |
 
 ## data/
 
-- `olist_clean.csv`: the only dataset. Use it for everything.
-- `README.md`: column definitions and row counts.
+- `olist_clean.csv`: propensity-score-matching reads from this set to create scores.csv, pairs.csv, matched.csv, estimates.csv
 
 ## figures/
 
@@ -28,7 +27,7 @@ Treatment `late` (delivered after the promised date). Outcomes `review_score` (1
 | `naive_forest.png` | dag_baseline | Naive gap with 95% CIs |
 | `naive_by_days_late.png` | dag_baseline | Naive gap by days late |
 | `time_confounding.png` | dag_baseline | Late share and mean review by purchase month |
-| `psm_balance.png` | psm | Covariate balance before / after matching |
+| `psm_balance.png` | propensity-score-matching | Covariate balance before / after matching |
 
 ## results/
 
@@ -39,7 +38,7 @@ Treatment `late` (delivered after the promised date). Outcomes `review_score` (1
 | `dag_bic.csv` | dag_baseline | BIC score of each candidate DAG |
 | `dag_adjustment_sets.csv` | dag_baseline | Confounders to control for (team list and the DAG's minimal set) |
 | `naive_baseline.csv` | dag_baseline | Naive estimates with CIs |
-| `psm/scores.csv` | psm | Propensity score and match weight for every order |
-| `psm/pairs.csv` | psm | Each late order and its matched on-time orders |
-| `psm/matched.csv` | psm | Matched sample. Use it for follow-up analysis (weight by `weight_psm`) |
-| `psm/estimates.csv` | psm | ATT with 95% bootstrap CIs |
+| `psm/scores.csv` | propensity-score-matching | Propensity score and match weight for every order |
+| `psm/pairs.csv` | propensity-score-matching | Each late order and its matched on-time orders |
+| `psm/matched.csv` | propensity-score-matching | Matched sample. Use it for follow-up analysis (weight by `weight_psm`) |
+| `psm/estimates.csv` | propensity-score-matching | ATT with 95% bootstrap CIs |
