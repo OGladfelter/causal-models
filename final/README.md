@@ -14,11 +14,10 @@ Causal question: does a late delivery cause worse customer reviews?
   and conclude which methods are our "go-to" methods.
 
 ## Data decisions
-- Drop reviews created before delivery (lateness cannot cause a review written before the order arrived).
 - `low_review` = 1 if `review_score` <= 2.
 - Identify customers with `customer_unique_id`, not `customer_id` (`customer_id` is per order).
 - `final/data/olist_clean.csv` is the main dataset for all effect estimates.
-- All three files are built by `python final/prep.py` (seed 42); see `final/data/README.md`.
+- Cleaned dataset is built by `python final/prep.py` (seed 42); see `final/data/README.md`.
 
 ## Open analysis tasks (roadmap)
 Team assignments:
@@ -45,8 +44,7 @@ Shared (not yet assigned):
 | `dag_baseline.ipynb` | Compares candidate DAGs, picks one (G_pruned), saves the adjustment set, runs the naive late vs. on-time comparison. |
 | `propensity-score-matching.ipynb` | Propensity score matching (3 on-time matches per late order). Estimates the effect on late orders (ATT). |
 | `eda.ipynb` | EDA; optional to run for analysis pipeline |
-| `olist_first_pass.ipynb` | Exploration only (first pass at OLS, IPW, DML). Not needed to reproduce results. |
-| dml-meta-learners.ipynb | DoWhy, EconML (DML, causal forest) and CausalML (S/T/X-learners) on olist_clean.csv; compares them with the naive gap and PSM, with CATE by distance, price and category. |
+| `dml-meta-learners.ipynb` | DoWhy, EconML (DML, causal forest) and CausalML (S/T/X-learners) on olist_clean.csv; compares them with the naive gap and PSM, with CATE by distance, price and category. |
 
 ## data/
 
@@ -81,3 +79,9 @@ Shared (not yet assigned):
 | `psm/matched.csv` | propensity-score-matching | Matched sample. Use it for follow-up analysis (weight by `weight_psm`) |
 | `psm/estimates.csv` | propensity-score-matching | ATT with 95% bootstrap CIs |
 | `dml_meta/estimates.csv` | dml-meta-learners | Every estimate (method, package, estimand, outcome, CI) |
+
+## To reproduce:
+
+1. Download the Kaggle dataset and unzip it into `final/data/archive/`.
+2. From `final/`, run `python prep.py`. This writes `data/olist_clean.csv`.
+3. Run the notebooks in `final/`, in this order: `dag_baseline.ipynb`, `propensity-score-matching.ipynb`, `dml-meta-learners.ipynb`. `eda.ipynb` is optional.
