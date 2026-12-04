@@ -26,14 +26,20 @@ RQ: does a late delivery cause worse customer reviews?
 - [x] **PSM (Oliver):** all 7,494 late orders matched, max |SMD| 0.03 after matching. ATT −1.72 stars (−1.76, −1.68), +45 pp 1–2 star reviews. Paired t and Wilcoxon tests p < 0.001. Also reran with pre-delivery reviews dropped (−0.55).
 - [x] **DML / meta-learners (Sabayna):** DoWhy, seller-clustered OLS, EconML DML and a causal forest, plus CausalML S/T/X-learners. Everything lands between −1.57 and −1.78. Includes DoWhy refuters (placebo, random common cause, 80% subset), a DML placebo, and CATE by distance and price.
 
-## Left to do
-- [ ] **Sensitivity to unobserved confounding** (seller quality is the main threat): E-values and/or DoWhy `add_unobserved_common_cause`. The random-common-cause refuter doesn't cover this.
-- [ ] **Semi-synthetic validation:** keep real X and T, simulate `review_score` with a known planted effect (including a seller-level confounder), and check which methods recover it.
-- [ ] **IPW:** bootstrap CI; check extreme weights and trimming.
-- [ ] **Clustering:** cluster SEs by `customer_unique_id` as well, and compare CI widths with HC1. The DML CI isn't seller-clustered yet.
-- [ ] **Robustness:** rerun DML with pre-delivery reviews dropped, to match PSM's −0.55.
-- [ ] **Method-by-assumption table:** method | key assumptions | violated here? | estimate + CI | semi-synthetic accuracy → which methods are our go-to.
-- [ ] **Deck**, talking points, video (Monday), HTML exports of the notebooks.
+## **Methods used:
+
+| method | assumes | holds here? | estimate (CI) |
+|---|---|---|---|
+| Naive | no confounding at all | ✗ (DAG rejects it) | −1.73 |
+| OLS | linear effects, no hidden confounders | mostly; SEs clustered by seller | −1.70 (−1.75, −1.66) |
+| PSM | overlap, all confounders measured | ✓ balance 0.03, all matched | −1.72 (−1.76, −1.68) |
+| DML | all confounders measured, good nuisance models | ✓ placebo ≈ 0; CI not seller-clustered | −1.67 (−1.71, −1.64) |
+| S-learner | the model picks up a treatment that's only 8% of orders | ✗ shrinks toward 0 | −1.57 |
+
+For final reporting, we could go with PSM and DML. First, PSM because it's interpretable and the balance checks are quick to understand and verify. DML, because it's more rigorous. Fortunately for us, both tell us the same story, so we just have extra evidence to support our finding! We can then add in what we learned from the X-learner to say the effect is stronger for higher cost items (makes sense). 
+
+## To do
+- [ ] **Deck** (12 min max), talking points, video (Monday), HTML exports of the notebooks.
 
 ## Python
 
