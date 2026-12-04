@@ -2,12 +2,6 @@
 
 Team: Camille, Minhae, Oliver, Sabayna.
 
-| folder | ta-da |
-|---|---|
-| `final/` | **Final project:** |
-| `A3/` | Assignment 3 |
-| `A4/` | Assignment 4 |
-
 ## Final project
 
 **Question:** what is the effect of an order arriving after its promised date on that order's review score?

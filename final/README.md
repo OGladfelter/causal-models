@@ -1,54 +1,57 @@
 # Final project: does a late delivery lower the review?
 
-Treatment `late` (delivered after the promised date). Outcomes `review_score` (1–5) and `low_review` (≤ 2 stars).
+RQ: does a late delivery cause worse customer reviews?
 
-## Project
-Causal question: does a late delivery cause worse customer reviews?
-- Data: Olist Brazilian e-commerce (Kaggle `olistbr/brazilian-ecommerce`), 94,010 delivered orders with a review; 89,025 after dropping pre-delivery reviews
-- Treatment: `late` (delivered after the estimated date). Secondary: `days_late` (continuous).
-- Outcome: `review_score` (1-5, treated as continuous).
-- Confounders: est_lead_days, price, freight, n_items, weight, n_sellers, distance_km, same_state,
+- **Data:** Olist Brazilian e-commerce (Kaggle `olistbr/brazilian-ecommerce`). 94,010 delivered orders with a review; 7,494 (8.0%) late.
+- **Treatment:** `late` (delivered after the estimated date). Secondary: `days_late` (continuous).
+- **Outcomes:** `review_score` (1–5, treated as continuous), `low_review` (≤ 2 stars), `five_star` (PSM only).
+- **Confounders:** est_lead_days, price, freight, n_items, weight, n_sellers, distance_km, same_state,
   category, customer_state, seller_state, month, year.
-- Deliverables (due Dec 8): 12-minute talk + PPT + HTML export of the notebook.
-- Grading goal: validate the causal estimates, question each method's assumptions given this data,
+- **Deliverables (due Dec 8):** 12-minute talk + PPT + HTML export of the notebooks.
+- **Grading goal:** validate the causal estimates, question each method's assumptions given this data,
   and conclude which methods are our "go-to" methods.
 
+**Result:** a late delivery lowers the review by about 1.7 stars. Every method agrees, and adjusting barely moves the naive gap.
+
 ## Data decisions
+- Keep reviews written before delivery
 - `low_review` = 1 if `review_score` <= 2.
 - Identify customers with `customer_unique_id`, not `customer_id` (`customer_id` is per order).
-- `final/data/olist_clean.csv` is the main dataset for all effect estimates.
-- Cleaned dataset is built by `python final/prep.py` (seed 42); see `final/data/README.md`.
+- `data/olist_clean.csv` built built by `prep.py` from the raw Kaggle files in `data/raw/`.
 
-## Open analysis tasks (roadmap)
-Team assignments:
-- **Minhae -- DAG + naive baseline.** Draw the causal DAG; naive late vs. on-time difference as the baseline.
-- **Oliver -- PSM.** Propensity score matching (balance check, CI).
-- **Sabayna -- DML / meta-learners.** DML; meta-learners (S/T/X) for CATE, compared with DML CATE by distance.
-- **Cam -- data cleaning + EDA + standardized datasets.** Run eda.ipynb and fill in its section 9 notes;
-  maintain `final/prep.py` and `final/data/`. The timing decision is made (see Data decisions)
+## Done
+- [x] **Data (Cam):** `prep.py` builds `olist_clean.csv`.
+- [x] **EDA (Cam, Sabayna):** `eda.ipynb` covers outcome skew, dose-response by days late, the pre-delivery review check, imbalance, overlap, and seller/customer clustering. It also has first-pass OLS, IPW and DML.
+- [x] **DAG + naive baseline (Minhae):** chose G_pruned by BIC. Naive gap: −1.73 stars.
+- [x] **PSM (Oliver):** all 7,494 late orders matched, max |SMD| 0.03 after matching. ATT −1.72 stars (−1.76, −1.68), +45 pp 1–2 star reviews. Paired t and Wilcoxon tests p < 0.001. Also reran with pre-delivery reviews dropped (−0.55).
+- [x] **DML / meta-learners (Sabayna):** DoWhy, seller-clustered OLS, EconML DML and a causal forest, plus CausalML S/T/X-learners. Everything lands between −1.57 and −1.78. Includes DoWhy refuters (placebo, random common cause, 80% subset), a DML placebo, and CATE by distance and price.
 
-Shared (not yet assigned):
-- Clustered standard errors by seller and by `customer_unique_id` (OLS) -- compare CI width to HC1.
-- Bootstrap CI for IPW; check weight extremes / trimming.
-- Sensitivity to unobserved confounding: DoWhy `add_unobserved_common_cause` refuter and/or E-values.
-- Semi-synthetic validation: keep real X and T, simulate review_score with a KNOWN planted effect
-  (incl. a seller-level confounder), check which methods recover it.
-- Method-by-assumption table: method | key assumptions | violated here? | estimate + CI |
-  semi-synthetic accuracy -> go-to-method conclusion.
+## Left to do
+- [ ] **Sensitivity to unobserved confounding** (seller quality is the main threat): E-values and/or DoWhy `add_unobserved_common_cause`. The random-common-cause refuter doesn't cover this.
+- [ ] **Semi-synthetic validation:** keep real X and T, simulate `review_score` with a known planted effect (including a seller-level confounder), and check which methods recover it.
+- [ ] **IPW:** bootstrap CI; check extreme weights and trimming.
+- [ ] **Clustering:** cluster SEs by `customer_unique_id` as well, and compare CI widths with HC1. The DML CI isn't seller-clustered yet.
+- [ ] **Robustness:** rerun DML with pre-delivery reviews dropped, to match PSM's −0.55.
+- [ ] **Method-by-assumption table:** method | key assumptions | violated here? | estimate + CI | semi-synthetic accuracy → which methods are our go-to.
+- [ ] **Deck**, talking points, video (Monday), HTML exports of the notebooks.
 
-## Python 
+## Python
 
 | file | what it does |
 |---|---|
-| `prep.py` | Merges the raw Kaggle tables into one row per delivered order with a review. Writes `data/olist_clean.csv`. |
+| `prep.py` | Merges the raw Kaggle tables (`data/raw/`) into one row per delivered order with a review. Writes `data/olist_clean.csv`. |
+| `eda.ipynb` | EDA plus first-pass estimates. Optional; not needed to reproduce results. |
 | `dag_baseline.ipynb` | Compares candidate DAGs, picks one (G_pruned), saves the adjustment set, runs the naive late vs. on-time comparison. |
-| `propensity-score-matching.ipynb` | Propensity score matching (3 on-time matches per late order). Estimates the effect on late orders (ATT). |
-| `eda.ipynb` | EDA; optional to run for analysis pipeline |
-| `dml-meta-learners.ipynb` | DoWhy, EconML (DML, causal forest) and CausalML (S/T/X-learners) on olist_clean.csv; compares them with the naive gap and PSM, with CATE by distance, price and category. |
+| `propensity-score-matching.ipynb` | Propensity score matching (3 on-time matches per late order): balance checks, ATT with bootstrap CIs, paired tests. |
+| `dml-meta-learners.ipynb` | DoWhy, EconML (DML, causal forest) and CausalML (S/T/X-learners); compares them with the naive gap and PSM, with CATE by distance, price and category. |
 
 ## data/
 
-- `olist_clean.csv`: propensity-score-matching reads from this set to create scores.csv, pairs.csv, matched.csv, estimates.csv
+| file | contains |
+|---|---|
+| `raw/` | Raw Kaggle CSVs. Not committed; download them yourself. |
+| `olist_clean.csv` | The analysis dataset. Every notebook reads it. |
+| `README.md` | Column definitions and row counts. |
 
 ## figures/
 
@@ -80,8 +83,8 @@ Shared (not yet assigned):
 | `psm/estimates.csv` | propensity-score-matching | ATT with 95% bootstrap CIs |
 | `dml_meta/estimates.csv` | dml-meta-learners | Every estimate (method, package, estimand, outcome, CI) |
 
-## To reproduce:
+## To reproduce
 
-1. Download the Kaggle dataset and unzip it into `final/data/archive/`.
+1. Download the Kaggle dataset and unzip it into `final/data/raw/`.
 2. From `final/`, run `python prep.py`. This writes `data/olist_clean.csv`.
 3. Run the notebooks in `final/`, in this order: `dag_baseline.ipynb`, `propensity-score-matching.ipynb`, `dml-meta-learners.ipynb`. `eda.ipynb` is optional.
