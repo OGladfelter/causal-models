@@ -1,10 +1,5 @@
-"""Build the cleaned Olist analysis datasets.
+"""Build the cleaned Olist analysis datasets."""
 
-Usage (from the repo root):  python final/prep.py
-Import:                      from prep import load_analysis_data
-Merge and features are copied from final/cam_eda.ipynb (which copies olist_first_pass.ipynb).
-"""
-import os
 from pathlib import Path
 
 import numpy as np
@@ -22,22 +17,13 @@ def _haversine(lat1, lon1, lat2, lon2):
     return 6371 * 2 * np.arcsin(np.sqrt(a))
 
 
-def _data_dir():
-    """Use OLIST_DIR if set, otherwise download via kagglehub (cached outside the repo)."""
-    d = os.environ.get('OLIST_DIR')
-    if not d:
-        import kagglehub
-        d = kagglehub.dataset_download('olistbr/brazilian-ecommerce')
-    return Path(d)
-
-
-def load_analysis_data(drop_pre_delivery_reviews=True):
+def load_analysis_data(drop_pre_delivery_reviews=False):
     """Return one row per delivered order with a review, plus treatment, outcomes and confounders.
 
     The row-count funnel is printed and also stored in df.attrs['funnel'].
     Set drop_pre_delivery_reviews=False to keep reviews written before delivery (robustness check).
     """
-    d = _data_dir()
+    d = OUT_DIR / 'raw'   # raw olist data from Kaggle
     funnel = []
 
     def step(label, frame):
@@ -163,8 +149,7 @@ DICTIONARY = [
     ('month', 'confounder', 'Purchase month (1-12).'),
     ('year', 'confounder', 'Purchase year.'),
     ('order_purchase_timestamp', 'time', 'Purchase timestamp (parse with `parse_dates` when reading the CSV).'),
-    ('review_before_delivery', 'flag', '1 if the earliest review predates delivery. Always 0 in these files; '
-                                       'varies only if `drop_pre_delivery_reviews=False`.'),
+    ('review_before_delivery', 'flag', '1 if the earliest review predates delivery (kept in the data).'),
 ]
 
 
@@ -202,7 +187,7 @@ def write_readme(df, files):
               f'on-time order by {n_ontime_clean:,} / {n_ontime_bal:,} = {n_ontime_clean / n_ontime_bal:.2f} '
               '(late orders get weight 1) to recover the full-data mix.',
               '', '## Notes', '',
-              '- Reviews created before delivery are dropped by default (they cannot be caused by the delivery). '
+              '- Reviews created before delivery are kept.'
               'For orders with several reviews the earliest review date decides.',
               '- `category`, `seller_id` and `seller_state` come from the order\'s first item, so multi-item or '
               'multi-seller orders are labelled by that item only.',
@@ -213,14 +198,14 @@ def write_readme(df, files):
 def main():
     df = load_analysis_data()
     OUT_DIR.mkdir(exist_ok=True)
-    files = {'olist_clean.csv': df,
-             'olist_dev_sample.csv': make_dev_sample(df),
-             'olist_balanced.csv': make_balanced(df)}
+    files = {'olist_clean.csv': df}
+             # 'olist_dev_sample.csv': make_dev_sample(df),
+             # 'olist_balanced.csv': make_balanced(df)}
     for name, f in files.items():
         f.to_csv(OUT_DIR / name, index=False)
         print(f'Wrote {name}: {len(f):,} rows, late ratio {f.late.mean():.1%}')
-    write_readme(df, files)
-    print('Wrote README.md')
+    # write_readme(df, files) 
+    # print('Wrote README.md')
 
 
 if __name__ == '__main__':

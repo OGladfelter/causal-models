@@ -18,8 +18,6 @@ Causal question: does a late delivery cause worse customer reviews?
 - `low_review` = 1 if `review_score` <= 2.
 - Identify customers with `customer_unique_id`, not `customer_id` (`customer_id` is per order).
 - `final/data/olist_clean.csv` is the main dataset for all effect estimates.
-- `final/data/olist_dev_sample.csv` is for fast prototyping only.
-- `final/data/olist_balanced.csv` is for visuals and prototyping only, never effect estimates without reweighting.
 - All three files are built by `python final/prep.py` (seed 42); see `final/data/README.md`.
 
 ## Open analysis tasks (roadmap)
@@ -27,9 +25,8 @@ Team assignments:
 - **Minhae -- DAG + naive baseline.** Draw the causal DAG; naive late vs. on-time difference as the baseline.
 - **Oliver -- PSM.** Propensity score matching (balance check, CI).
 - **Sabayna -- DML / meta-learners.** DML; meta-learners (S/T/X) for CATE, compared with DML CATE by distance.
-- **Cam -- data cleaning + EDA + standardized datasets.** Run cam_eda.ipynb and fill in its section 9 notes;
-  maintain `final/prep.py` and `final/data/`. The timing decision is made (see Data decisions); rerun
-  estimates with `drop_pre_delivery_reviews=False` as a robustness check.
+- **Cam -- data cleaning + EDA + standardized datasets.** Run eda.ipynb and fill in its section 9 notes;
+  maintain `final/prep.py` and `final/data/`. The timing decision is made (see Data decisions)
 
 Shared (not yet assigned):
 - Clustered standard errors by seller and by `customer_unique_id` (OLS) -- compare CI width to HC1.
