@@ -1,0 +1,24 @@
+method,package,estimand,outcome,estimate,ci_low,ci_high,ci_type,note
+Naive difference in means,pandas,ATE (unadjusted),review_score,-1.7274839629127738,,,,
+Naive difference in means,pandas,ATE (unadjusted),low_review,0.44775171316796686,,,,
+Propensity score matching (Oliver),repo: psm/estimates.csv,ATT,review_score,-1.7226151291403493,-1.763372735225217,-1.681384922753017,bootstrap,read from the repo
+Propensity score matching (Oliver),repo: psm/estimates.csv,ATT,low_review,0.4490703674050352,0.4378525042256028,0.4612601192064763,bootstrap,read from the repo
+DoWhy linear regression (DAG minimal set),DoWhy,ATE,review_score,-1.7643157874462032,,,,no CI in DoWhy; see clustered OLS below
+DoWhy propensity weighting (DAG minimal set),DoWhy,ATE,review_score,-1.785115985150806,,,,
+DoWhy propensity weighting (DAG minimal set),DoWhy,ATT,review_score,-1.7428777161022637,,,,
+DoWhy linear regression (Team set),DoWhy,ATE,review_score,-1.73974927585556,,,,no CI in DoWhy; see clustered OLS below
+DoWhy propensity weighting (Team set),DoWhy,ATE,review_score,-1.7825315210506352,,,,
+DoWhy propensity weighting (Team set),DoWhy,ATT,review_score,-1.7362467574480531,,,,
+"OLS (team set), seller-clustered SE",statsmodels,ATE,review_score,-1.7049254151772169,-1.7547800833376557,-1.655070747016778,cluster: seller,
+"OLS (DAG minimal set), seller-clustered SE",statsmodels,ATE,review_score,-1.7319736036806375,-1.7812423153201113,-1.6827048920411636,cluster: seller,
+"OLS (team set), seller-clustered SE",statsmodels,ATE,low_review,0.4445492351176455,0.4308108758534834,0.4582875943818076,cluster: seller,
+"OLS (DAG minimal set), seller-clustered SE",statsmodels,ATE,low_review,0.450416307575576,0.4366389323223901,0.4641936828287619,cluster: seller,
+"Double ML (LinearDML, boosting)",EconML,ATE,review_score,-1.6749325958646142,-1.714714273352016,-1.6351509183772124,analytic,
+"Double ML (LinearDML, boosting)",EconML,ATE,low_review,0.4366828556641278,0.42487636316506255,0.448489348163193,analytic,
+Causal forest (CausalForestDML),EconML,ATE,review_score,-1.7230817974836528,-2.0300561423032084,-1.4161074526640973,forest (subsample),
+S-learner,CausalML,ATE,review_score,-1.5676421626895678,-1.6257365321928638,-1.5095477931862717,"cluster bootstrap (B=20, normal approx.)",
+S-learner,CausalML,ATE,low_review,0.4066128112308409,,,,
+T-learner,CausalML,ATE,review_score,-1.633183260298453,-1.703502850746194,-1.5628636698507121,"cluster bootstrap (B=20, normal approx.)",
+T-learner,CausalML,ATE,low_review,0.4177782298342394,,,,
+X-learner,CausalML,ATE,review_score,-1.644897387320276,-1.7125042537727235,-1.5772905208678283,"cluster bootstrap (B=20, normal approx.)",
+X-learner,CausalML,ATE,low_review,0.4215395823940477,,,,
