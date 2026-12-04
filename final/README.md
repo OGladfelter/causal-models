@@ -46,6 +46,7 @@ Shared (not yet assigned):
 | `propensity-score-matching.ipynb` | Propensity score matching (3 on-time matches per late order). Estimates the effect on late orders (ATT). |
 | `eda.ipynb` | EDA; optional to run for analysis pipeline |
 | `olist_first_pass.ipynb` | Exploration only (first pass at OLS, IPW, DML). Not needed to reproduce results. |
+| dml-meta-learners.ipynb | DoWhy, EconML (DML, causal forest) and CausalML (S/T/X-learners) on olist_clean.csv; compares them with the naive gap and PSM, with CATE by distance, price and category. |
 
 ## data/
 
@@ -63,6 +64,8 @@ Shared (not yet assigned):
 | `naive_by_days_late.png` | dag_baseline | Naive gap by days late |
 | `time_confounding.png` | dag_baseline | Late share and mean review by purchase month |
 | `psm_balance.png` | propensity-score-matching | Covariate balance before / after matching |
+| `dml_meta_comparison.png` | dml-meta-learners | Estimates from every method, with CIs |
+| `dml_meta_cate.png` | dml-meta-learners | Effect of late by distance and price |
 
 ## results/
 
@@ -77,3 +80,4 @@ Shared (not yet assigned):
 | `psm/pairs.csv` | propensity-score-matching | Each late order and its matched on-time orders |
 | `psm/matched.csv` | propensity-score-matching | Matched sample. Use it for follow-up analysis (weight by `weight_psm`) |
 | `psm/estimates.csv` | propensity-score-matching | ATT with 95% bootstrap CIs |
+| `dml_meta/estimates.csv` | dml-meta-learners | Every estimate (method, package, estimand, outcome, CI) |
