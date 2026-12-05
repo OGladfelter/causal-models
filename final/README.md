@@ -22,7 +22,7 @@ RQ: does a late delivery cause worse customer reviews?
 ## Done
 - [x] **Data (Cam):** `prep.py` builds `olist_clean.csv`.
 - [x] **EDA (Cam, Sabayna):** `eda.ipynb` covers outcome skew, dose-response by days late, the pre-delivery review check, imbalance, overlap, and seller/customer clustering. It also has first-pass OLS, IPW and DML.
-- [x] **DAG + naive baseline (Minhae):** chose G_pruned by BIC. Naive gap: −1.73 stars.
+- [x] **DAG + naive baseline (Minhae):** chose G_pruned by BIC. Naive gap: −1.73 stars (−1.78, −1.68), +45 pp 1–2 star reviews. Was −0.54 with pre-delivery reviews dropped.
 - [x] **PSM (Oliver):** all 7,494 late orders matched, max |SMD| 0.03 after matching. ATT −1.72 stars (−1.76, −1.68), +45 pp 1–2 star reviews. Paired t and Wilcoxon tests p < 0.001. Also reran with pre-delivery reviews dropped (−0.55).
 - [x] **DML / meta-learners (Sabayna):** DoWhy, seller-clustered OLS, EconML DML and a causal forest, plus CausalML S/T/X-learners. Everything lands between −1.57 and −1.78. Includes DoWhy refuters (placebo, random common cause, 80% subset), a DML placebo, and CATE by distance and price.
 
