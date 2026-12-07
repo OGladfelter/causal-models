@@ -17,7 +17,7 @@ RQ: does a late delivery cause worse customer reviews?
 - Keep reviews written before delivery
 - `low_review` = 1 if `review_score` <= 2.
 - Identify customers with `customer_unique_id`, not `customer_id` (`customer_id` is per order).
-- `data/olist_clean.csv` built built by `prep.py` from the raw Kaggle files in `data/raw/`.
+- `data/olist_clean.csv` is created by running `prep.py`, which reads in the raw files downloaded from Kaggle (throw 'em in `data/raw/`).
 
 ## Done
 - [x] **Data (Cam):** `prep.py` builds `olist_clean.csv`.
@@ -38,9 +38,6 @@ RQ: does a late delivery cause worse customer reviews?
 | S-learner | the model picks up a treatment that's only 8% of orders | ✗ shrinks toward 0 | −1.57 |
 
 For final reporting, we could go with PSM and DML. First, PSM because it's interpretable and the balance checks are quick to understand and verify. DML, because it's more rigorous. Fortunately for us, both tell us the same story, so we just have extra evidence to support our finding! We can then add in what we learned from the X-learner to say the effect is stronger for higher cost items (makes sense). 
-
-## To do
-- [ ] **Deck** (12 min max), talking points, video (Monday), HTML exports of the notebooks.
 
 ## Python
 
@@ -72,6 +69,7 @@ For final reporting, we could go with PSM and DML. First, PSM because it's inter
 | `naive_by_days_late.png` | dag_baseline | Naive gap by days late |
 | `time_confounding.png` | dag_baseline | Late share and mean review by purchase month |
 | `psm_balance.png` | propensity-score-matching | Covariate balance before / after matching |
+| `psm_overlap.png` | propensity-score-matching | the overlap is soooo good |
 | `dml_meta_comparison.png` | dml-meta-learners | Estimates from every method, with CIs |
 | `dml_meta_cate.png` | dml-meta-learners | Effect of late by distance and price |
 
